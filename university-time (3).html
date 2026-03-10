@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وقت الجامعة | جامعة العلوم والتكنولوجيا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#1a6b2e;--g2:#2d9e47;--g3:#3dbf5a;
+  --au:#c8a94a;--al:#e8c96a;
+  --dk:#080d0a;--cd:rgba(14,24,16,0.93);
+  --br:rgba(200,169,74,0.2);--tx:#e4ede6;--mt:#7a9e82;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--dk);color:var(--tx);overflow-x:hidden;direction:rtl;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 70% 50% at 15% 0%,rgba(26,107,46,.15) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 40% at 85% 100%,rgba(200,169,74,.08) 0%,transparent 55%);
+  pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(8,13,10,.97);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--br);height:60px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;}
+.nlogo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;}
+.nlogo img{width:38px;height:38px;border-radius:50%;border:2px solid var(--au);object-fit:cover;}
+.ntxt{font-family:'Tajawal',sans-serif;font-weight:800;font-size:.92rem;color:#fff;line-height:1.2;}
+.ntxt small{display:block;font-size:.6rem;color:var(--au);font-weight:400;}
+.nlinks{display:flex;gap:2px;list-style:none;}
+.nlinks a{color:var(--mt);text-decoration:none;font-size:.74rem;padding:5px 8px;border-radius:6px;transition:all .2s;font-weight:600;white-space:nowrap;}
+.nlinks a:hover,.nlinks a.act{color:var(--al);background:rgba(200,169,74,.09);}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;border:none;background:transparent;}
+.hbg span{display:block;width:22px;height:2px;background:var(--tx);border-radius:2px;transition:all .3s;}
+.hbg.op span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hbg.op span:nth-child(2){opacity:0;}
+.hbg.op span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mmenu{display:none;position:fixed;top:60px;left:0;right:0;
+  background:rgba(8,13,10,.99);border-bottom:1px solid var(--br);
+  z-index:299;padding:10px 14px 14px;flex-direction:column;gap:3px;}
+.mmenu.op{display:flex;}
+.mmenu a{color:var(--mt);text-decoration:none;font-size:.88rem;padding:10px 14px;border-radius:8px;font-weight:600;transition:all .2s;}
+.mmenu a:hover{color:var(--al);background:rgba(200,169,74,.08);}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:80px 20px 50px;z-index:1;}
+.hi{max-width:640px;width:100%;}
+.badge{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(200,169,74,.1);border:1px solid rgba(200,169,74,.28);
+  color:var(--al);padding:5px 14px;border-radius:100px;font-size:.75rem;
+  margin-bottom:20px;animation:fD .7s ease both;}
+.himg{width:clamp(90px,20vw,115px);height:clamp(90px,20vw,115px);border-radius:50%;
+  border:3px solid var(--au);
+  box-shadow:0 0 34px rgba(200,169,74,.32),0 0 65px rgba(26,107,46,.18);
+  margin:0 auto 20px;display:block;animation:fU .8s .1s ease both;object-fit:cover;}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(1.8rem,5.5vw,2.9rem);
+  font-weight:900;line-height:1.2;margin-bottom:10px;
+  background:linear-gradient(135deg,#fff 0%,var(--al) 50%,var(--g3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:fU .8s .2s ease both;}
+.hero p{font-size:clamp(.82rem,2.2vw,.93rem);color:var(--mt);line-height:1.8;
+  margin-bottom:28px;animation:fU .8s .3s ease both;}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:fU .8s .4s ease both;}
+.bg{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:none;
+  padding:11px 22px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:.87rem;
+  font-weight:700;cursor:pointer;text-decoration:none;transition:all .3s;
+  box-shadow:0 4px 16px rgba(26,107,46,.38);}
+.bg:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(26,107,46,.5);}
+.bo{background:transparent;color:var(--al);border:1px solid rgba(200,169,74,.38);
+  padding:11px 22px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:.87rem;
+  font-weight:600;text-decoration:none;transition:all .3s;}
+.bo:hover{background:rgba(200,169,74,.08);}
+
+/* COUNTDOWN SECTION */
+.cds{position:relative;z-index:1;padding:50px 16px;text-align:center;}
+.sttl{font-family:'Tajawal',sans-serif;font-size:clamp(1.3rem,4vw,1.6rem);
+  font-weight:800;margin-bottom:6px;color:#fff;}
+.sttl em{color:var(--al);font-style:normal;}
+.ssub{color:var(--mt);font-size:.82rem;margin-bottom:30px;}
+.cdg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:900px;margin:0 auto;}
+.cdc{background:var(--cd);border:1px solid var(--br);border-radius:14px;
+  padding:16px 12px 18px;backdrop-filter:blur(12px);
+  transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.cdc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--g1),var(--au));}
+.cdc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.4);}
+.cdl{font-size:.72rem;color:var(--mt);margin-bottom:6px;font-weight:600;line-height:1.4;}
+.cdl .ic{font-size:1.3rem;display:block;margin-bottom:3px;}
+/* ✅ التاريخ ظاهر تحت العنوان */
+.cdd{font-size:.72rem;color:rgba(232,201,106,.7);margin-bottom:10px;
+  background:rgba(200,169,74,.06);border:1px solid rgba(200,169,74,.15);
+  border-radius:6px;padding:3px 8px;display:inline-block;direction:ltr;}
+.cdtimer{display:flex;gap:5px;justify-content:center;align-items:center;}
+.tb{text-align:center;}
+.tn{font-family:'Tajawal',sans-serif;font-size:clamp(1.35rem,4vw,1.95rem);
+  font-weight:900;color:var(--al);line-height:1;display:block;min-width:40px;
+  background:rgba(200,169,74,.08);border:1px solid rgba(200,169,74,.17);
+  border-radius:8px;padding:5px 2px;}
+.tw{font-size:.58rem;color:var(--mt);margin-top:3px;display:block;}
+.sp{font-size:1.3rem;color:var(--au);font-weight:900;margin-top:-8px;}
+.strt{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;
+  padding:8px 12px;border-radius:8px;font-weight:700;font-size:.8rem;
+  display:inline-block;line-height:1.4;}
+
+/* MAIN */
+.main{position:relative;z-index:1;padding:10px 16px 60px;max-width:1060px;margin:0 auto;}
+.cs{margin-bottom:50px;scroll-margin-top:68px;}
+.sh{display:flex;align-items:center;gap:11px;margin-bottom:20px;
+  padding-bottom:12px;border-bottom:1px solid var(--br);}
+.si{width:42px;height:42px;background:linear-gradient(135deg,var(--g1),var(--g2));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;flex-shrink:0;box-shadow:0 4px 14px rgba(26,107,46,.36);}
+.sh h2{font-family:'Tajawal',sans-serif;font-size:clamp(1.1rem,3vw,1.32rem);
+  font-weight:800;color:#fff;}
+.sh p{font-size:.74rem;color:var(--mt);margin-top:2px;}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;}
+.ic{background:var(--cd);border:1px solid var(--br);border-radius:12px;
+  padding:17px;backdrop-filter:blur(10px);transition:all .3s;}
+.ic:hover{border-color:rgba(200,169,74,.34);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.ic h3{font-family:'Tajawal',sans-serif;font-size:.88rem;font-weight:700;
+  color:var(--al);margin-bottom:10px;}
+.sl{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.sl li{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:var(--tx);line-height:1.6;}
+.sn{width:20px;height:20px;background:rgba(26,107,46,.5);border:1px solid var(--g2);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:.64rem;font-weight:700;color:var(--g3);flex-shrink:0;margin-top:2px;}
+/* رابط يفتح Modal */
+.lb{display:inline-flex;align-items:center;gap:6px;color:var(--g3);font-size:.79rem;
+  font-weight:600;margin-top:10px;padding:6px 11px;
+  border:1px solid rgba(61,191,90,.27);border-radius:7px;
+  background:rgba(61,191,90,.05);cursor:pointer;user-select:none;transition:all .2s;}
+.lb:hover{background:rgba(61,191,90,.12);border-color:var(--g3);}
+.ab{background:rgba(200,169,74,.07);border:1px solid rgba(200,169,74,.27);
+  border-radius:10px;padding:12px 15px;display:flex;gap:10px;
+  align-items:flex-start;margin-top:12px;}
+.ab .ai{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+.ab p{font-size:.81rem;color:var(--tx);line-height:1.7;}
+.ab strong{color:var(--al);}
+.nl{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.nl li{display:flex;gap:8px;font-size:.8rem;color:var(--mt);line-height:1.6;}
+.nl li::before{content:'◆';color:var(--g2);font-size:.55rem;margin-top:5px;flex-shrink:0;}
+.li{background:var(--cd);border:1px solid var(--br);border-radius:12px;
+  padding:18px;backdrop-filter:blur(10px);}
+.li p{font-size:.84rem;color:var(--tx);line-height:1.8;margin-bottom:10px;}
+.li p strong{color:var(--al);}
+.dv{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent);margin:12px 0;}
+.ph{display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,rgba(26,107,46,.18),rgba(200,169,74,.07));
+  border:1px solid rgba(200,169,74,.27);border-radius:12px;
+  padding:15px 18px;margin-bottom:14px;}
+.ph .phi{font-size:1.7rem;flex-shrink:0;}
+.ph h3{font-family:'Tajawal',sans-serif;font-weight:800;font-size:.88rem;margin-bottom:4px;}
+/* روابط سريعة */
+.ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:9px;margin-top:12px;}
+.qlc{background:rgba(26,107,46,.1);border:1px solid rgba(26,107,46,.27);
+  border-radius:10px;padding:13px 8px;text-align:center;color:var(--tx);
+  font-size:.78rem;font-weight:600;transition:all .3s;
+  display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+.qlc .qi{font-size:1.55rem;}
+.qlc:hover{background:rgba(26,107,46,.2);border-color:var(--g2);color:var(--al);}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:500;
+  align-items:flex-end;justify-content:center;}
+.ov.op{display:flex;}
+@media(min-width:600px){.ov{align-items:center;padding:16px;}}
+.mb{background:#0b1510;border:1px solid var(--br);
+  border-radius:18px 18px 0 0;width:100%;max-width:980px;
+  height:90vh;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 -8px 40px rgba(0,0,0,.6);animation:su .3s ease;}
+@media(min-width:600px){.mb{border-radius:14px;height:86vh;animation:none;}}
+.mh{display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px;border-bottom:1px solid var(--br);
+  background:#090e0b;flex-shrink:0;gap:9px;}
+.mh h4{font-family:'Tajawal',sans-serif;font-size:.85rem;font-weight:700;
+  color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mhb{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+.mnt{color:var(--g3);font-size:.7rem;padding:4px 8px;
+  border:1px solid rgba(61,191,90,.27);border-radius:6px;
+  white-space:nowrap;text-decoration:none;transition:all .2s;}
+.mnt:hover{background:rgba(61,191,90,.1);}
+.mcl{background:rgba(200,80,80,.14);border:1px solid rgba(220,80,80,.27);
+  color:#ff9a9a;width:27px;height:27px;border-radius:6px;
+  cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s;}
+.mcl:hover{background:rgba(200,80,80,.26);}
+.mw{flex:1;position:relative;background:#090e0b;}
+.mw iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
+.mld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:#090e0b;flex-direction:column;gap:10px;z-index:2;}
+.spin{width:32px;height:32px;border:3px solid rgba(200,169,74,.18);
+  border-top-color:var(--au);border-radius:50%;animation:rot .8s linear infinite;}
+.mld p{color:var(--mt);font-size:.8rem;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;
+  padding:24px 16px;border-top:1px solid var(--br);
+  color:var(--mt);font-size:.75rem;line-height:1.9;}
+footer img{width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--br);margin:0 auto 8px;display:block;object-fit:cover;}
+footer strong{color:var(--al);}
+.mby{margin-top:7px;font-size:.7rem;color:rgba(122,158,130,.5);}
+.mby span{color:var(--g3);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;}
+.rv.vs{opacity:1;transform:translateY(0);}
+
+@keyframes fU{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fD{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:599px){
+  .nlinks{display:none;}
+  .hbg{display:flex;}
+  .cdg{grid-template-columns:1fr 1fr;}
+  .tn{font-size:1.4rem;min-width:36px;}
+  .cg{grid-template-columns:1fr;}
+  .ql{grid-template-columns:repeat(2,1fr);}
+  .hero p br{display:none;}
+}
+@media(min-width:600px){
+  .cdg{grid-template-columns:repeat(4,1fr);}
+}
+</style>
+</head>
+<body>
+
+    </div>
+    <div class="mw">
+      <div class="mld" id="mld"><div class="spin"></div><p>جاري تحميل الصفحة...</p></div>
+      <iframe id="mfr" src="" onload="mloaded()"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nlogo" href="#">
+    <img id="nL" alt="UST">
+    <div class="ntxt">وقت الجامعة<small>جامعة العلوم والتكنولوجيا</small></div>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#cd">⏱ العدادات</a></li>
+    <li><a href="#ns">🎓 المستجدين</a></li>
+    <li><a href="#as">📋 التكاليف</a></li>
+    <li><a href="#ex">🎯 الاختبارات</a></li>
+    <li><a href="#lc">🎤 المحاضرات</a></li>
+    <li><a href="#qlk">🔗 روابط</a></li>
+  </ul>
+  <button class="hbg" id="hbg" onclick="toggleM()" aria-label="القائمة">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mmenu" id="mm">
+  <a href="#cd" onclick="closeNav()">⏱ العدادات</a>
+  <a href="#ns" onclick="closeNav()">🎓 دليل المستجدين</a>
+  <a href="#as" onclick="closeNav()">📋 التكاليف</a>
+  <a href="#ex" onclick="closeNav()">🎯 الاختبارات</a>
+  <a href="#lc" onclick="closeNav()">🎤 المحاضرات</a>
+  <a href="#qlk" onclick="closeNav()">🔗 روابط سريعة</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hi">
+    <div class="badge">✦ رفيقك الدراسي الذكي</div>
+    <img id="hL" class="himg" alt="جامعة العلوم والتكنولوجيا">
+    <h1>وقت الجامعة</h1>
+    <p>كل ما تحتاجه في مكان واحد — مواعيد، تكاليف، اختبارات، محاضرات<br>منظّم بوضوح لطلاب جامعة العلوم والتكنولوجيا</p>
+    <div class="hbtns">
+      <a href="#ns" class="bg">🎓 دليل المستجدين</a>
+      <a href="#cd" class="bo">⏱ عداد المواعيد</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── COUNTDOWN ── -->
+<section class="cds" id="cd">
+  <h2 class="sttl">⏱ عداد <em>المواعيد</em> الجامعية</h2>
+  <p class="ssub">يتحدث كل ثانية — عند انتهاء العداد يظهر إشعار البدء تلقائياً</p>
+  <div class="cdg">
+
+    <div class="cdc rv">
+      <div class="cdl"><span class="ic">📚</span>بداية الدراسة والمحاضرات</div>
+      <div class="cdd">31 / 01 / 2026</div>
+      <div id="c1"></div>
+    </div>
+
+    <div class="cdc rv">
+      <div class="cdl"><span class="ic">💳</span>آخر يوم تثبيت المواد والسداد</div>
+      <div class="cdd">01 / 04 / 2026</div>
+      <div id="c2"></div>
+    </div>
+
+    <div class="cdc rv">
+      <div class="cdl"><span class="ic">📝</span>آخر يوم لحل التكاليف</div>
+      <div class="cdd">06 / 04 / 2026</div>
+      <div id="c3"></div>
+    </div>
+
+    <div class="cdc rv">
+      <div class="cdl"><span class="ic">🎯</span>بداية الاختبارات النهائية</div>
+      <div class="cdd">11 / 04 / 2026</div>
+      <div id="c4"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="main">
+
+  <!-- المستجدين -->
+  <section class="cs rv" id="ns">
+    <div class="sh">
+      <div class="si">🎓</div>
+      <div><h2>دليل المستجدين 2026</h2><p>كل ما تحتاجه للبدء في بوابة الطالب الجديدة</p></div>
+    </div>
+    <div class="ph">
+      <div class="phi">🖥️</div>
+      <div>
+        <h3>منصة بوابة الطالب — stud.ust.edu</h3>
+        <a href="https://stud.ust.edu/" target="_blank" rel="noopener" class="lb">🌐 فتح البوابة ↗</a>
+      </div>
+    </div>
+    <div class="cg">
+      <div class="ic">
+        <h3>✅ تسجيل المواد الدراسية</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>اذهب إلى صفحة إدارة المقررات الدراسية</span></li>
+          <li><span class="sn">2</span><span>اضغط "تسجيل وحذف المقررات الدراسية"</span></li>
+          <li><span class="sn">3</span><span>ستظهر قائمة المواد المتاحة</span></li>
+          <li><span class="sn">4</span><span>اضغط "تسجيل" بجانب كل مادة تريدها</span></li>
+          <li><span class="sn">5</span><span>اضغط "تأكيد تسجيل المقررات" للحفظ</span></li>
+        </ol>
+      </div>
+      <div class="ic">
+        <h3>❌ إلغاء التسجيل والتثبيت النهائي</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>اضغط "إلغاء مادة مسجلة" في أعلى الصفحة</span></li>
+          <li><span class="sn">2</span><span>اضغط "إلغاء التسجيل" بجانب كل مادة</span></li>
+          <li><span class="sn">3</span><span>اضغط "تأكيد إلغاء المواد المحددة"</span></li>
+        </ol>
+        <div class="dv"></div>
+        <h3>💳 التثبيت النهائي والدفع</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>اضغط "التثبيت النهائي للمقررات"</span></li>
+          <li><span class="sn">2</span><span>اتبع خطوات الدفع الإلكتروني</span></li>
+        </ol>
+        <a href="https://drive.google.com/file/d/1d5c9i6hAGqTw8LTwSPNsgarAWzSFpJTj/view" target="_blank" rel="noopener" class="lb">📹 شرح التثبيت والدفع ↗</a>
+      </div>
+      <div class="ic">
+        <h3>🪪 البيانات الشخصية والإشعارات</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>اضغط "الخدمات الإلكترونية" في البوابة</span></li>
+          <li><span class="sn">2</span><span>اختر "البيانات الشخصية"</span></li>
+          <li><span class="sn">3</span><span>اضغط أيقونة الجرس 🔔 للإعلانات</span></li>
+        </ol>
+        <a href="https://photos.app.goo.gl/kpSMmWNeX2EMzVLa7" target="_blank" rel="noopener" class="lb">📷 شرح المنصة كاملاً ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- التكاليف -->
+  <section class="cs rv" id="as">
+    <div class="sh">
+      <div class="si">📋</div>
+      <div><h2>التكاليف الدراسية</h2><p>آخر يوم: 06 / 04 / 2026</p></div>
+    </div>
+    <div class="ab">
+      <div class="ai">⚠️</div>
+      <p>قبل البدء: تأكد أنك <strong>سجّلت المواد وثبّتها نهائياً</strong> وسدّدت الرسوم — <strong>آخر موعد 1 أبريل 2026</strong></p>
+    </div>
+    <div class="cg" style="margin-top:13px">
+      <div class="ic">
+        <h3>📝 خطوات حل التكاليف</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>الدخول للصفحة الرئيسية في بوابة الطالب</span></li>
+          <li><span class="sn">2</span><span>اضغط "جلسات الاختبار" لعرض المواد</span></li>
+          <li><span class="sn">3</span><span>اختر "حجز جلسة اختبار" ← "اختيار الجلسة"</span></li>
+          <li><span class="sn">4</span><span>اختر "تكاليف بكالوريوس تعليم عن بعد 20251"</span></li>
+          <li><span class="sn">5</span><span>اضغط "تأكيد الحجز" ثم "بدأ الاختبار" مرتين</span></li>
+          <li><span class="sn">6</span><span>حل السؤال ثم اضغط "تأكيد الإجابة"</span></li>
+        </ol>
+        <a href="https://photos.app.goo.gl/gu9BqCy7dswyW7hA7" target="_blank" rel="noopener" class="lb">📹 شرح التكاليف بالفيديو ↗</a>
+      </div>
+      <div class="ic">
+        <h3>📌 ملاحظات مهمة</h3>
+        <ul class="nl">
+          <li>لا يشترط حل جميع الأسئلة في جلسة واحدة</li>
+          <li>يمكنك الخروج والعودة في أيام مختلفة</li>
+          <li>بعد الانتهاء اضغط "إنهاء التكاليف" — <strong style="color:#ff9a9a">لن تتمكن من الدخول مجدداً</strong></li>
+          <li>تُرصد الدرجة تلقائياً بعد الإنهاء</li>
+          <li>لمعرفة المحذوف: اضغط "تفصيل المقرر" عند التسجيل</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- الاختبارات -->
+  <section class="cs rv" id="ex">
+    <div class="sh">
+      <div class="si">🎯</div>
+      <div><h2>الاختبارات والنتائج</h2><p>تبدأ الاختبارات: 11 / 04 / 2026</p></div>
+    </div>
+    <div class="cg">
+      <div class="ic">
+        <h3>📅 كيف أحجز الاختبار؟</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>انتقل إلى الصفحة الرئيسية في البوابة</span></li>
+          <li><span class="sn">2</span><span>اضغط أيقونة "جلسات الاختبار" 📅</span></li>
+          <li><span class="sn">3</span><span>انزل للأسفل واختر موعد الحجز</span></li>
+        </ol>
+        <div class="ab" style="margin-top:10px;padding:10px 12px">
+          <div class="ai" style="font-size:1rem">⚠️</div>
+          <p style="font-size:.78rem">يجب حل التكاليف <strong>أولاً</strong> قبل حجز الاختبار</p>
+        </div>
+        <a href="https://photos.app.goo.gl/jGydkCUVV4aW1Wmi6" target="_blank" rel="noopener" class="lb">📹 شرح حجز الاختبار ↗</a>
+      </div>
+      <div class="ic">
+        <h3>📊 النتائج والتظلم</h3>
+        <ol class="sl">
+          <li><span class="sn">1</span><span>الدخول على بوابة الطالب</span></li>
+          <li><span class="sn">2</span><span>اختر "علامات الطلبة"</span></li>
+          <li><span class="sn">3</span><span>سيُفتح الفصل الأول 2025-2026</span></li>
+          <li><span class="sn">4</span><span>تظهر المواد ودرجاتها والمعدل</span></li>
+        </ol>
+        <div class="ab" style="margin-top:10px;padding:10px 12px">
+          <div class="ai" style="font-size:1rem">💸</div>
+          <p style="font-size:.78rem">التظلم الذي لا تستفيد منه <strong>تُحسب عليك رسومه</strong></p>
+        </div>
+        <a href="https://screenrec.com/share/yHrEGOf276" target="_blank" rel="noopener" class="lb">📹 شرح آلية التظلم ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحاضرات -->
+  <section class="cs rv" id="lc">
+    <div class="sh">
+      <div class="si">🎤</div>
+      <div><h2>المحاضرات</h2><p>جدول اللقاءات وطريقة الحضور عبر Zoom</p></div>
+    </div>
+    <div class="li">
+      <p>🗓️ بدأت اللقاءات للفصل الثاني <strong>20252</strong> يوم السبت <strong>31 يناير 2026م</strong></p>
+      <p>📅 جدول اللقاءات:
+        <a href="https://isss.com.my/edltable/" target="_blank" rel="noopener" class="lb" style="display:inline-flex;margin:0 6px;margin-top:0">فتح الجدول ↗</a>
+      </p>
+      <div class="dv"></div>
+      <ul class="nl">
+        <li>اقرأ التعليمات في الجدول بدقة قبل الحضور</li>
+        <li>المواظبة على الحضور تعزز التحصيل الأكاديمي</li>
+        <li>بعض المواد مشتركة مع أقسام أخرى — تحقق من الجدول الكامل</li>
+        <li>إذا كان الحضور أقل من <strong style="color:var(--al)">5 طلاب</strong> يُلغى الدرس</li>
+        <li>حمّل <strong style="color:var(--al)">Zoom</strong> وأنشئ حساباً، ثم اضغط التاريخ أمام كل مادة</li>
+        <li>رمضان: سيتم إشعاركم قبل يومين بقرار الاستمرار أو التوقيف</li>
+      </ul>
+      <div class="dv"></div>
+      <p style="margin-bottom:8px"><strong>📘 نظام LMS</strong> — لمتابعة المحتوى والواجبات</p>
+      <a href="https://drive.google.com/file/d/1MKHnRn_0wblks4ZoRj_vGYVsK9-q-oQV/view" target="_blank" rel="noopener" class="lb">📹 شرح نظام LMS ↗</a>
+    </div>
+  </section>
+
+  <!-- روابط سريعة -->
+  <section class="cs rv" id="qlk">
+    <div class="sh">
+      <div class="si">🔗</div>
+      <div><h2>روابط سريعة</h2><p>تفتح داخل الموقع مباشرةً بضغطة واحدة</p></div>
+    </div>
+    <div class="ql">
+      <a href="https://stud.ust.edu/" target="_blank" rel="noopener" class="qlc"><span class="qi">🖥️</span>بوابة الطالب</a>
+      <a href="https://isss.com.my/edltable/" target="_blank" rel="noopener" class="qlc"><span class="qi">📅</span>جدول المحاضرات</a>
+      <a href="https://drive.google.com/file/d/1d5c9i6hAGqTw8LTwSPNsgarAWzSFpJTj/view" target="_blank" rel="noopener" class="qlc"><span class="qi">💳</span>التثبيت والدفع</a>
+      <a href="https://photos.app.goo.gl/kpSMmWNeX2EMzVLa7" target="_blank" rel="noopener" class="qlc"><span class="qi">🎓</span>شرح المنصة</a>
+      <a href="https://photos.app.goo.gl/gu9BqCy7dswyW7hA7" target="_blank" rel="noopener" class="qlc"><span class="qi">📝</span>شرح التكاليف</a>
+      <a href="https://photos.app.goo.gl/jGydkCUVV4aW1Wmi6" target="_blank" rel="noopener" class="qlc"><span class="qi">🎯</span>حجز الاختبار</a>
+      <a href="https://screenrec.com/share/yHrEGOf276" target="_blank" rel="noopener" class="qlc"><span class="qi">⚖️</span>شرح التظلم</a>
+      <a href="https://drive.google.com/file/d/1MKHnRn_0wblks4ZoRj_vGYVsK9-q-oQV/view" target="_blank" rel="noopener" class="qlc"><span class="qi">📘</span>نظام LMS</a>
+    </div>
+  </section>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<footer>
+  <img id="fL" alt="UST">
+  <p><strong>وقت الجامعة</strong> — جامعة العلوم والتكنولوجيا اليمنية</p>
+  <p>جميع المعلومات مصدرها الجامعة، تم تجميعها وتنظيمها لتسهيل الوصول</p>
+  
+</footer>
+
+<script>
+// ── LOGO ──
+const B64 = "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";
+["nL","hL","fL"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.src="data:image/jpeg;base64,"+B64;
+});
+
+// ── COUNTDOWN ──
+const EVS=[
+  {id:"c1", d:new Date("2026-01-31T08:00:00"), msg:"✅ بدأت الدراسة والمحاضرات"},
+  {id:"c2", d:new Date("2026-04-01T23:59:00"), msg:"⏰ انتهى موعد التثبيت والسداد"},
+  {id:"c3", d:new Date("2026-04-06T23:59:00"), msg:"⏰ انتهى موعد التكاليف"},
+  {id:"c4", d:new Date("2026-04-11T08:00:00"), msg:"🎯 بدأت الاختبارات النهائية"},
+];
+function tick(){
+  EVS.forEach(e=>{
+    const el=document.getElementById(e.id); if(!el)return;
+    const diff=e.d-new Date();
+    if(diff<=0){el.innerHTML=`<div class="strt">${e.msg}</div>`;return;}
+    const dy=Math.floor(diff/86400000),
+          hr=Math.floor((diff%86400000)/3600000),
+          mn=Math.floor((diff%3600000)/60000),
+          sc=Math.floor((diff%60000)/1000);
+    const p=n=>String(n).padStart(2,"0");
+    el.innerHTML=`<div class="cdtimer">
+      <div class="tb"><span class="tn">${p(dy)}</span><span class="tw">يوم</span></div>
+      <span class="sp">:</span>
+      <div class="tb"><span class="tn">${p(hr)}</span><span class="tw">ساعة</span></div>
+      <span class="sp">:</span>
+      <div class="tb"><span class="tn">${p(mn)}</span><span class="tw">دقيقة</span></div>
+      <span class="sp">:</span>
+      <div class="tb"><span class="tn">${p(sc)}</span><span class="tw">ثانية</span></div>
+    </div>`;
+  });
+}
+tick(); setInterval(tick,1000);
+
+// ── HAMBURGER ──
+function toggleM(){
+  document.getElementById("hbg").classList.toggle("op");
+  document.getElementById("mm").classList.toggle("op");
+}
+function closeNav(){
+  document.getElementById("hbg").classList.remove("op");
+  document.getElementById("mm").classList.remove("op");
+}
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vs");obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll(".rv").forEach(r=>obs.observe(r));
+
+// ── ACTIVE NAV ──
+const secs=document.querySelectorAll("section[id]");
+window.addEventListener("scroll",()=>{
+  let cur="";
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-80)cur=s.id;});
+  document.querySelectorAll(".nlinks a").forEach(a=>{
+    a.classList.toggle("act",a.getAttribute("href")==="#"+cur);
+  });
+},{passive:true});
+</script>
+</body>
+</html>
